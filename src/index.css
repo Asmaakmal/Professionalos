@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Thirvive tokens. Raw values live only here; components consume the
+ * semantic Tailwind tokens declared in @theme inline below.
+ */
+:root {
+  --t-canvas: oklch(0.975 0.004 85);
+  --t-surface: oklch(0.995 0.002 85);
+  --t-surface-2: oklch(0.955 0.005 85);
+  --t-surface-3: oklch(0.925 0.006 85);
+  --t-line: oklch(0.89 0.006 85);
+  --t-line-strong: oklch(0.8 0.008 85);
+  --t-ink: oklch(0.22 0.01 85);
+  --t-ink-2: oklch(0.42 0.01 85);
+  --t-ink-3: oklch(0.58 0.01 85);
+  --t-accent: oklch(0.47 0.085 195);
+  --t-accent-strong: oklch(0.4 0.085 195);
+  --t-accent-soft: oklch(0.94 0.03 195);
+  --t-on-accent: oklch(0.99 0.005 195);
+  --t-safe: oklch(0.55 0.12 155);
+  --t-safe-soft: oklch(0.94 0.04 155);
+  --t-watch: oklch(0.68 0.14 70);
+  --t-watch-soft: oklch(0.95 0.05 80);
+  --t-breach: oklch(0.56 0.18 28);
+  --t-breach-soft: oklch(0.95 0.035 28);
+  --t-info: oklch(0.55 0.1 255);
+  --t-info-soft: oklch(0.95 0.025 255);
+  --t-scrim: oklch(0.2 0.01 85 / 0.32);
+  --t-shadow: 0 1px 2px oklch(0.2 0.01 85 / 0.06), 0 4px 16px oklch(0.2 0.01 85 / 0.05);
+  --t-shadow-lg: 0 12px 40px oklch(0.2 0.01 85 / 0.14);
+  /* 3D scene palette (consumed by Three via getComputedStyle) */
+  --t-scene-ground: oklch(0.93 0.006 85);
+  --t-scene-tile: oklch(0.965 0.004 85);
+  --t-scene-block: oklch(0.88 0.01 85);
+  color-scheme: light;
+}
+
+.dark {
+  --t-canvas: oklch(0.17 0.006 240);
+  --t-surface: oklch(0.205 0.007 240);
+  --t-surface-2: oklch(0.24 0.008 240);
+  --t-surface-3: oklch(0.28 0.009 240);
+  --t-line: oklch(0.3 0.008 240);
+  --t-line-strong: oklch(0.38 0.01 240);
+  --t-ink: oklch(0.95 0.004 240);
+  --t-ink-2: oklch(0.76 0.008 240);
+  --t-ink-3: oklch(0.6 0.01 240);
+  --t-accent: oklch(0.72 0.1 190);
+  --t-accent-strong: oklch(0.8 0.1 190);
+  --t-accent-soft: oklch(0.3 0.04 195);
+  --t-on-accent: oklch(0.17 0.02 195);
+  --t-safe: oklch(0.72 0.13 155);
+  --t-safe-soft: oklch(0.29 0.04 155);
+  --t-watch: oklch(0.8 0.13 80);
+  --t-watch-soft: oklch(0.3 0.05 75);
+  --t-breach: oklch(0.7 0.16 28);
+  --t-breach-soft: oklch(0.3 0.06 28);
+  --t-info: oklch(0.72 0.1 255);
+  --t-info-soft: oklch(0.3 0.04 255);
+  --t-scrim: oklch(0.05 0.01 240 / 0.55);
+  --t-shadow: 0 1px 2px oklch(0 0 0 / 0.3), 0 4px 16px oklch(0 0 0 / 0.25);
+  --t-shadow-lg: 0 12px 40px oklch(0 0 0 / 0.45);
+  --t-scene-ground: oklch(0.2 0.008 240);
+  --t-scene-tile: oklch(0.25 0.009 240);
+  --t-scene-block: oklch(0.34 0.01 240);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--t-canvas);
+  --color-scene-ground: var(--t-scene-ground);
+  --color-surface: var(--t-surface);
+  --color-surface-2: var(--t-surface-2);
+  --color-surface-3: var(--t-surface-3);
+  --color-line: var(--t-line);
+  --color-line-strong: var(--t-line-strong);
+  --color-ink: var(--t-ink);
+  --color-ink-2: var(--t-ink-2);
+  --color-ink-3: var(--t-ink-3);
+  --color-accent: var(--t-accent);
+  --color-accent-strong: var(--t-accent-strong);
+  --color-accent-soft: var(--t-accent-soft);
+  --color-on-accent: var(--t-on-accent);
+  --color-safe: var(--t-safe);
+  --color-safe-soft: var(--t-safe-soft);
+  --color-watch: var(--t-watch);
+  --color-watch-soft: var(--t-watch-soft);
+  --color-breach: var(--t-breach);
+  --color-breach-soft: var(--t-breach-soft);
+  --color-info: var(--t-info);
+  --color-info-soft: var(--t-info-soft);
+  --color-scrim: var(--t-scrim);
+  --shadow-card: var(--t-shadow);
+  --shadow-pop: var(--t-shadow-lg);
+}
+
+@theme {
+  --font-sans: 'Inter', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --radius-card: 0.875rem;
+  --radius-control: 0.625rem;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+  --animate-flow: flow 1.6s linear infinite;
+
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang='ar'] {
+    font-family: var(--font-arabic);
+  }
+  body {
+    min-height: 100vh;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum', 'cv11';
+}
+
+@utility flip-rtl {
+  &:where([dir='rtl'], [dir='rtl'] *) {
+    transform: scaleX(-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
